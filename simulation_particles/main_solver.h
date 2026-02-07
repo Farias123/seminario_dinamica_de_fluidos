@@ -114,7 +114,7 @@ class simulate_n_particles{
 
       temp_name.str("");
       temp_name.clear();
-      temp_name << folder_name << "./data/" << N << "_number_collisions_step.csv";
+      temp_name << "./data/" << N << "_number_collisions_step.csv";
       collisions_step_filename = temp_name.str();
 
       if (filesystem::exists(folder_name) && (save_positions == true)) {
