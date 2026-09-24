@@ -351,6 +351,23 @@ class simulate_n_particles{
       sphere_collisions_file.close();
     }
 
+    void assign_starting_position(int idx_p){
+      // hardcoded de modo que o numero maximo de particulas seja 1 bi;
+      int Nx, Ny, Nz;
+      int N_max_x, N_max_y, N_max_z; 
+      double r_ = 1.39e-9; // m
+      
+      N_max_x = 1000, N_max_y = 1000, N_max_z = 1000;
+
+      Nz = idx_p % N_max_z;
+      Ny = (idx_p / N_max_z) % N_max_y;
+      Nx = idx_p / N_max_z / N_max_y;
+
+      x[idx_p] = radius_atom + r_ + Nx*2*(radius_atom + r_);
+      y[idx_p] = radius_atom + r_ + Ny*2*(radius_atom + r_);
+      z[idx_p] = radius_atom + r_ + Nz*2*(radius_atom + r_);
+    }
+
     void assign_random_valid_position(int idx_p1, bool is_first_generation){
       double temp_x, temp_y, temp_z;
       double x2, y2, z2;
@@ -456,7 +473,7 @@ class simulate_n_particles{
       bool is_first_generation = true;
 
       for(int idx_p1 = 0; idx_p1 < N; idx_p1 += 1){
-        assign_random_valid_position(idx_p1, is_first_generation);
+        assign_starting_position(idx_p1);
         assign_random_velocity(idx_p1);
       }
 

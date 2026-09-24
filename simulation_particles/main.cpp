@@ -1,3 +1,4 @@
+// use -O3
 #include "main_solver.h"
 
 int main(int argc, char *argv[]){
